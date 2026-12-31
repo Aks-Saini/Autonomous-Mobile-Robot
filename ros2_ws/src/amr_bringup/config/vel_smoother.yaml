@@ -1,0 +1,14 @@
+velocity_smoother:
+  ros__parameters:
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.60, 0.0, 0.45]      # [vx_max (m/s), vy_max, omega_max (rad/s)]
+    min_velocity: [-0.60, 0.0, -0.45]
+    max_accel: [0.50, 0.0, 0.8]         # Smooth 1.2s ramp from 0 to 0.6 m/s
+    max_decel: [-0.70, 0.0, -0.8]
+    odom_topic: "/odometry/filtered"
+    odom_duration: 0.1
+    deadband_velocity: [0.01, 0.0, 0.02]
+    velocity_timeout: 0.5
+    enable_stamped_cmd_vel: false        # Keep standard geometry_msgs/Twist in ROS 2 Jazzy
