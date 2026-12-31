@@ -16,7 +16,6 @@ def generate_launch_description():
     slam_params = os.path.join(pkg_share, 'config', 'slam_params.yaml')
 
     run_slam = LaunchConfiguration('slam')
-    use_sim_time = LaunchConfiguration('use_sim_time')
 
     nav2_nodes = [
         'controller_server',
@@ -31,18 +30,13 @@ def generate_launch_description():
             default_value='true',
             description='Launch slam_toolbox alongside Nav2'
         ),
-        DeclareLaunchArgument(
-            'use_sim_time',
-            default_value='false',
-            description='Use simulation (Gazebo) clock if true'
-        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(slam_toolbox_dir, 'launch', 'online_async_launch.py')
             ),
             condition=IfCondition(run_slam),
             launch_arguments={
-                'use_sim_time': use_sim_time,
+                'use_sim_time': 'false',
                 'slam_params_file': slam_params,
             }.items(),
         ),
@@ -51,7 +45,7 @@ def generate_launch_description():
             executable='controller_server',
             name='controller_server',
             output='screen',
-            parameters=[nav2_params, {'use_sim_time': use_sim_time}],
+            parameters=[nav2_params],
             remappings=[('cmd_vel', '/cmd_vel_nav')],
         ),
         Node(
@@ -59,14 +53,14 @@ def generate_launch_description():
             executable='planner_server',
             name='planner_server',
             output='screen',
-            parameters=[nav2_params, {'use_sim_time': use_sim_time}],
+            parameters=[nav2_params],
         ),
         Node(
             package='nav2_behaviors',
             executable='behavior_server',
             name='behavior_server',
             output='screen',
-            parameters=[nav2_params, {'use_sim_time': use_sim_time}],
+            parameters=[nav2_params],
             remappings=[('cmd_vel', '/cmd_vel_nav')],
         ),
         Node(
@@ -74,7 +68,7 @@ def generate_launch_description():
             executable='bt_navigator',
             name='bt_navigator',
             output='screen',
-            parameters=[nav2_params, {'use_sim_time': use_sim_time}],
+            parameters=[nav2_params],
         ),
         Node(
             package='nav2_lifecycle_manager',
@@ -83,7 +77,6 @@ def generate_launch_description():
             output='screen',
             parameters=[{
                 'autostart': True,
-                'use_sim_time': use_sim_time,
                 'node_names': nav2_nodes,
             }],
         ),

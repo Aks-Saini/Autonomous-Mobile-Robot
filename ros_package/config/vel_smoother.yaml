@@ -12,3 +12,4 @@ velocity_smoother:
     deadband_velocity: [0.01, 0.0, 0.02]
     velocity_timeout: 0.5
     enable_stamped_cmd_vel: false        # Keep standard geometry_msgs/Twist in ROS 2 Jazzy
+
