@@ -13,6 +13,23 @@ This repository holds the ROS 2 Jazzy software stack and ESP32 firmware for a ~1
 - **LiDAR:** Slamtec RPLIDAR S2E (30 m max range, 10.0 Hz, static Ethernet `192.168.11.2:8089`)
 - **Power System:** Dual LiFePO4 rails -> 12.8 V 12 Ah (4S2P) for motors, 12.8 V 6 Ah (4S1P) for compute/logic, 50 A isolator E-stop & inline blade fuses
 
+## Repository Structure
+
+```text
+Autonomous-Mobile-Robot/
+├── ros_package/         # ROS 2 Jazzy package (amr_bringup, launch, config, urdf, worlds)
+│   ├── amr_bringup/     # Custom CRC8 UART serial bridge (amr_serial_bridge.py)
+│   ├── config/          # EKF, Nav2, SLAM, twist_mux & velocity_smoother YAMLs
+│   ├── launch/          # Hardware bringup, Nav2 & Gazebo simulation launch files
+│   ├── urdf/            # Robot description (amr.urdf)
+│   ├── worlds/          # Gazebo simulation environment (maze.sdf)
+│   └── test/            # Package lint & unit tests (copyright, flake8, pep257)
+├── firmware_esp32/      # Final ESP32 PID, encoder (PCNT), IMU & serial bridge firmware
+├── cad/                 # Full Fusion 360 robot assembly (Model V3.f3z)
+├── Testing_files/       # Iterative bringup sketches for ESP32 integration (open-loop, IMU, encoder, PID v1)
+└── build_images/        # Build gallery photos and demo run videos
+```
+
 
 ## Build Gallery
 
@@ -78,3 +95,7 @@ ros2 launch foxglove_bridge foxglove_bridge_launch.xml
 ```bash
 ros2 launch amr_bringup nav2.launch.py
 ```
+
+### CAD & Prototyping
+- **Full Assembly:** Open `cad/Model V3.f3z` in Autodesk Fusion 360 for the complete chassis, motor mounts, LiDAR bracket, and enclosure layout.
+- **Bringup Sketches:** `Testing_files/` preserves the incremental hardware tests used during development (`open_loop_control.ino`, `esp8266_test.ino`, `imu_testing.ino`, `imu_testing_I2C.ino`, `imu_encoder_test.ino`, and `pid_control_v1.ino`).
