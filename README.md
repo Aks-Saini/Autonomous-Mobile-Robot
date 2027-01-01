@@ -47,6 +47,39 @@ Autonomous-Mobile-Robot/
 | :---: | :---: |
 | <video src="https://github.com/user-attachments/assets/01b5abb4-0f35-4c9d-a8fa-1011663912c3" width="320" controls></video> | <video src="https://github.com/user-attachments/assets/7177299c-5f7d-49d9-a6b0-10f224f77ef4" width="320" controls></video> |
 
+## Serial Protocol (RPi 5 ↔ ESP32)
+
+- **Baud Rate:** `460800` baud, little-endian, packed structs (`#pragma pack(push, 1)`)
+- **Frame Sync Header:** `0xAA 0x55`
+- **Loop / Telemetry Rate:** `50 Hz` (`20 ms` period)
+- **Watchdog:** Motors zero out if no valid command is received for `250 ms`
+- **CRC-8 Algorithm:** Dallas/Maxim-style, **MSB-first**, polynomial `0x31`, init `0x00`, no reflection, xorout `0x00`, computed over all bytes preceding `crc8` (including the `0xAA 0x55` header).
+
+### Command Packet (RPi 5 → ESP32, 12 bytes)
+
+| Offset | Type | Field | Description |
+|---|---|---|---|
+| `0` | `uint8_t[2]` | `header` | Sync bytes: `0xAA, 0x55` |
+| `2` | `float` | `target_vel_l` | Left wheel target velocity (`m/s`, clamped to `±1.20`) |
+| `6` | `float` | `target_vel_r` | Right wheel target velocity (`m/s`, clamped to `±1.20`) |
+| `10` | `uint8_t` | `flags` | Bit `0` (`0x01`): E-stop / zero velocity & reset PI · Bit `1` (`0x02`): rising-edge reset encoders & re-anchor yaw |
+| `11` | `uint8_t` | `crc8` | CRC-8 over bytes `0..10` |
+
+### Telemetry Packet (ESP32 → RPi 5, 56 bytes)
+
+| Offset | Type | Field | Description |
+|---|---|---|---|
+| `0` | `uint8_t[2]` | `header` | Sync bytes: `0xAA, 0x55` |
+| `2` | `uint32_t` | `timestamp_ms` | ESP32 `millis()` timestamp |
+| `6` | `int32_t` | `enc_l` | Left encoder cumulative ticks |
+| `10` | `int32_t` | `enc_r` | Right encoder cumulative ticks |
+| `14` | `float[4]` | `qi, qj, qk, qr` | BNO085 game rotation vector quaternion (yaw-reanchored) |
+| `30` | `float[3]` | `gx, gy, gz` | Calibrated gyroscope (`rad/s`) |
+| `42` | `float[3]` | `ax, ay, az` | Accelerometer (`m/s²`) |
+| `54` | `uint8_t` | `imu_valid` | `1` if IMU reports active, `0` during reset/recovery |
+| `55` | `uint8_t` | `crc8` | CRC-8 over bytes `0..54` |
+
+
 ## Bill of Materials (BOM)
 
 <details>
