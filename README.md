@@ -1,6 +1,5 @@
 # Autonomous Mobile Robot (AMR)
-
-This repository holds the ROS 2 Jazzy software stack and ESP32 firmware for a ~15 kg, 2WD differential-drive Autonomous Mobile Robot I built in November 2026 during my first semester of M.Tech Robotics at IIT Delhi under Prof. Sunil Jha. 
+This repository holds the ROS 2 Jazzy software stack and ESP32 firmware for a ~15 kg, 2WD differential-drive Autonomous Mobile Robot We built in November 2026 during my first semester of M.Tech Robotics at IIT Delhi under Prof. Sunil Jha.
 
 ## Physical Specifications
 
@@ -96,6 +95,6 @@ ros2 launch foxglove_bridge foxglove_bridge_launch.xml
 ros2 launch amr_bringup nav2.launch.py
 ```
 
-### CAD & Prototyping
+## CAD & Prototyping
 - **Full Assembly:** Open `cad/Model V3.f3z` in Autodesk Fusion 360 for the complete chassis, motor mounts, LiDAR bracket, and enclosure layout.
 - **Bringup Sketches:** `Testing_files/` preserves the incremental hardware tests used during development (`open_loop_control.ino`, `esp8266_test.ino`, `imu_testing.ino`, `imu_testing_I2C.ino`, `imu_encoder_test.ino`, and `pid_control_v1.ino`).
