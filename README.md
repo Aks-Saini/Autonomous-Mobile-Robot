@@ -15,15 +15,9 @@ This repository holds the ROS 2 Jazzy software stack and ESP32 firmware for a ~1
 
 ## Demo Runs
 
-### Indoor (Lab) Run
-
-https://github.com/user-attachments/assets/01b5abb4-0f35-4c9d-a8fa-1011663912c3
-
-
-
-### Outdoor Run
-
-https://github.com/user-attachments/assets/7177299c-5f7d-49d9-a6b0-10f224f77ef4
+| Indoor (Lab) Run | Outdoor Run |
+| :---: | :---: |
+| <video src="https://github.com/user-attachments/assets/01b5abb4-0f35-4c9d-a8fa-1011663912c3" width="320" controls></video> | <video src="https://github.com/user-attachments/assets/7177299c-5f7d-49d9-a6b0-10f224f77ef4" width="320" controls></video> |
 
 
 
