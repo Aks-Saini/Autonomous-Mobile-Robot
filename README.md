@@ -8,9 +8,22 @@ This repository holds the ROS 2 Jazzy software stack and ESP32 firmware for a ~1
 | :---: | :---: |
 | ![Final External Look](build_images/final_external_look.jpg) | ![Final Internal View](build_images/final_internal_view.jpeg) |
 
-| Initial Chassis Build | Enclosure & LiDAR Mount |
+| Enclosure & LiDAR Mount | Initial Chassis Build |
 | :---: | :---: |
-| ![Initial Chassis Build](build_images/intial_chasis_build.jpeg) | ![Orthographic Top View](build_images/orthro_top_view.jpeg) |
+| ![Orthographic Top View](build_images/orthro_top_view.jpeg) | ![Initial Chassis Build](build_images/intial_chasis_build.jpeg) |
+
+
+## Demo Runs
+
+### Indoor (Lab) Run
+- **Video:** [Lab Run](build_images/lab_run.mp4)
+
+<video src="build_images/lab_run.mp4" controls width="100%"></video>
+
+### Outdoor Run
+- **Video:** [Outdoor Run](build_images/outdoor_run.mp4)
+
+<video src="build_images/outdoor_run.mp4" controls width="100%"></video>
 
 
 ## Commands to run the robot
