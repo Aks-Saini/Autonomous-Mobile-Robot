@@ -2,6 +2,18 @@
 
 This repository holds the ROS 2 Jazzy software stack and ESP32 firmware for a ~15 kg, 2WD differential-drive Autonomous Mobile Robot I built in November 2026 during my first semester of M.Tech Robotics at IIT Delhi under Prof. Sunil Jha. 
 
+## Physical Specifications
+
+- **Dimensions:** 480 × 380 mm chassis top plate (wheels protrude ~6 mm past the 380 mm side)
+- **Wheel Track Width:** 420 mm (wheel-center to wheel-center)
+- **Wheel Diameter:** 100 mm
+- **Total Mass:** ~15 kg
+- **Drive Configuration:** 2WD differential drive with 2× omni-directional castor wheels
+- **Odometry & Sensing:** 540 ticks/rev quadrature encoders fused with BNO085/BNO080 IMU yaw rate via `robot_localization` EKF (`odom` → `base_link`)
+- **LiDAR:** Slamtec RPLIDAR S2E (30 m max range, 10.0 Hz, static Ethernet `192.168.11.2:8089`)
+- **Power System:** Dual LiFePO4 rails -> 12.8 V 12 Ah (4S2P) for motors, 12.8 V 6 Ah (4S1P) for compute/logic, 50 A isolator E-stop & inline blade fuses
+
+
 ## Build Gallery
 
 | Finished Exterior | Internal Layout & Wiring |
