@@ -16,14 +16,16 @@ This repository holds the ROS 2 Jazzy software stack and ESP32 firmware for a ~1
 ## Demo Runs
 
 ### Indoor (Lab) Run
-- **Video:** [Lab Run](build_images/lab_run.mp4)
 
-<video src="build_images/lab_run.mp4" controls width="100%"></video>
+https://github.com/user-attachments/assets/01b5abb4-0f35-4c9d-a8fa-1011663912c3
+
+
 
 ### Outdoor Run
-- **Video:** [Outdoor Run](build_images/outdoor_run.mp4)
 
-<video src="build_images/outdoor_run.mp4" controls width="100%"></video>
+https://github.com/user-attachments/assets/7177299c-5f7d-49d9-a6b0-10f224f77ef4
+
+
 
 
 ## Commands to run the robot
